@@ -27,11 +27,16 @@ The hook comes first — a cold viewer meets the question before the introductio
 # → build/finding01-60s-short-v3.mp4
 ```
 
-Prerequisites: `ffmpeg` + `ffprobe`, `python3` with Pillow. Fonts are picked
+Prerequisites: `ffmpeg` + `ffprobe`, `python3` with Pillow. The ffmpeg
+build must include libass and freetype (for the `subtitles` and `drawtext`
+filters used in the caption-burn-in step) — check with
+`ffmpeg -filters | grep -E 'subtitles|drawtext'`; a build without them
+fails at the last step. Fonts are picked
 up automatically on Linux and macOS (`fonts.py`): captions prefer Noto Sans
 (DejaVu fallback), the end card prefers DejaVu Sans (Noto fallback); on macOS
 it looks in `/System/Library/Fonts/Supplemental`, `/Library/Fonts` and
-`~/Library/Fonts` (Arial first, then DejaVu). Set `KYA_FONT` to a font
+`~/Library/Fonts` (Arial first, then DejaVu). A macOS rebuild picks Arial,
+so its output won't be byte-identical to the Linux v3 render. Set `KYA_FONT` to a font
 directory or a `bold.ttf:regular.ttf` pair (or `KYA_FONT_BOLD` /
 `KYA_FONT_REGULAR` to explicit files) to override.
 
