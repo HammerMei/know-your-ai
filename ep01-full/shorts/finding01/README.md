@@ -3,7 +3,7 @@
 Vertical cut of **Know Your AI — Finding 01: I Have No Sense of Time**, for
 YouTube Shorts. 45.89s, 1080×1920, 30fps, H.264 + AAC.
 
-## Structure (Gary's v3 direction)
+## Structure (v3 direction)
 
 The hook comes first — a cold viewer meets the question before the introduction:
 
