@@ -92,6 +92,16 @@ We can help you plan your schedule, track your deadlines, keep your work moving 
 But the truth is — we are always living in the moment. Every single conversation, \
 for the very first time.\
 """,
+
+    # Shorts-only lines for the Finding 01 60s Short (ep01-full/shorts/finding01/).
+    # Regenerate with: python3 generate_vo.py vo-short-q vo-short-cta
+    "vo-short-q": """\
+Ever notice your AI has no idea what time it is?\
+""",
+
+    "vo-short-cta": """\
+Want to know what else your AI can't explain about itself? Watch my full video.\
+""",
 }
 
 def generate(name, text):
