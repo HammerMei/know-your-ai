@@ -13,6 +13,7 @@ import json, os, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from short_config import EP, IMAGES, BUILD, ENTRIES, TOTAL, CTA_START
+from fonts import pick_font_pair, caption_font, DEJAVU_LINUX, NOTO_LINUX
 
 os.makedirs(BUILD, exist_ok=True)
 
@@ -36,12 +37,16 @@ INK = (245, 239, 230)      # warm off-white
 GOLD = (212, 175, 105)     # muted gold accent
 card = Image.new("RGB", (1080, 1920), BG)
 d = ImageDraw.Draw(card)
-try:
-    f_title = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 76)
-    f_sub = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 42)
-except OSError:
-    f_title = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf", 76)
-    f_sub = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf", 42)
+bold_path, regular_path, _family = pick_font_pair([DEJAVU_LINUX, NOTO_LINUX])
+if bold_path is None:
+    print("WARNING: no system font found (looked for DejaVu/Noto on Linux, "
+          "Arial/DejaVu on macOS; set KYA_FONT to point at a font file or "
+          "directory) — using PIL default font", flush=True)
+    f_title = ImageFont.load_default()
+    f_sub = ImageFont.load_default()
+else:
+    f_title = ImageFont.truetype(bold_path, 76)
+    f_sub = ImageFont.truetype(regular_path, 42)
 
 avatar = Image.open(os.path.join(IMAGES, "mei-avatar.png")).convert("RGBA")
 aw = 620
@@ -121,7 +126,13 @@ print(f"caption events: {len(fixed)}")
 for st, en, text in fixed:
     print(f"  {st:6.2f} -> {en:6.2f}  {text}")
 
-ass = """[Script Info]
+# The caption font is the one stage2 resolves for ffmpeg (Noto preferred,
+# DejaVu fallback), so the ASS style name and stage2's fontsdir always agree.
+# On Linux with Noto installed this is still "Noto Sans", as before.
+_fonts_dir, _bold_font, caption_family = caption_font()
+if caption_family is None:
+    caption_family = "Noto Sans"  # stage2 will fail loudly without a font
+ass = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
@@ -129,7 +140,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,Noto Sans,56,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,2,1,2,80,80,300,1
+Style: Default,{caption_family},56,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,2,1,2,80,80,300,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
