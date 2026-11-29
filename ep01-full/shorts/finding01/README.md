@@ -3,7 +3,7 @@
 Vertical cut of **Know Your AI — Finding 01: I Have No Sense of Time**, for
 YouTube Shorts. 45.89s, 1080×1920, 30fps, H.264 + AAC.
 
-## Structure (Gary's v3 direction)
+## Structure (v3 direction)
 
 The hook comes first — a cold viewer meets the question before the introduction:
 
@@ -27,8 +27,13 @@ The hook comes first — a cold viewer meets the question before the introductio
 # → build/finding01-60s-short-v3.mp4
 ```
 
-Prerequisites: `ffmpeg` + `ffprobe`, `python3` with Pillow. Fonts: Noto Sans
-preferred, DejaVu fallback (both are picked up automatically).
+Prerequisites: `ffmpeg` + `ffprobe`, `python3` with Pillow. Fonts are picked
+up automatically on Linux and macOS (`fonts.py`): captions prefer Noto Sans
+(DejaVu fallback), the end card prefers DejaVu Sans (Noto fallback); on macOS
+it looks in `/System/Library/Fonts/Supplemental`, `/Library/Fonts` and
+`~/Library/Fonts` (Arial first, then DejaVu). Set `KYA_FONT` to a font
+directory or a `bold.ttf:regular.ttf` pair (or `KYA_FONT_BOLD` /
+`KYA_FONT_REGULAR` to explicit files) to override.
 
 `build/` holds every intermediate (end card, captions, audio, segments) and the
 final MP4; it is gitignored — the repo keeps only the recipe, never the render
@@ -55,6 +60,8 @@ final MP4; it is gitignored — the repo keeps only the recipe, never the render
 
 - `short_config.py` — the single source of truth: audio timeline, image
   timeline, pauses, total duration.
+- `fonts.py` — cross-platform font resolution shared by both stages; the
+  Linux picks are unchanged, so a rebuild on Linux stays byte-identical.
 - `stage1.py` — end card (PIL) + captions (ASS) + assembled audio (ffmpeg):
   slices are trimmed at measured silence positions, 0.05s fades on each edge,
   0.7s of generated silence between beats.

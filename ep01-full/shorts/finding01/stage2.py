@@ -8,6 +8,7 @@ import os, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from short_config import EP, IMAGES, BUILD, SEGMENTS, TOTAL, CTA_START, FPS, FADE, OUT_NAME
+from fonts import caption_font
 
 
 def run(cmd, **kw):
@@ -22,20 +23,11 @@ def probe_dur(path):
     return float(r.stdout.strip())
 
 
-def pick_fonts():
-    """(fontsdir, bold fontfile) — Noto Sans preferred, DejaVu fallback."""
-    candidates = [
-        ("/usr/share/fonts/truetype/noto", "NotoSans-Bold.ttf"),
-        ("/usr/share/fonts/truetype/dejavu", "DejaVuSans-Bold.ttf"),
-    ]
-    for d, f in candidates:
-        p = os.path.join(d, f)
-        if os.path.exists(p):
-            return d, p
-    raise FileNotFoundError("no usable sans font found (looked for Noto/DejaVu)")
-
-
-FONTS_DIR, BOLD_FONT = pick_fonts()
+FONTS_DIR, BOLD_FONT, _FAMILY = caption_font()
+if FONTS_DIR is None:
+    raise FileNotFoundError(
+        "no usable sans font found (looked for Noto/DejaVu on Linux, "
+        "Arial/DejaVu on macOS; set KYA_FONT to point at a font file or directory)")
 
 media = []
 for i, (_, vis) in enumerate(SEGMENTS):
