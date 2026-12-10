@@ -73,7 +73,7 @@ The table counts prose only, which excludes code blocks, inline code, URLs and t
 
 For readers who count words: the 11/5 version has about 13 em-dashes per 1,000 words by a plain word count. That is the same order as the 12.91 per 1,000 words the Last Fingerprint paper reports for Claude Opus 4.6 on long-form text without constraints. That figure comes from a separate long-form experiment, so it sits outside the 0.0 to 10.62 range of the twelve-model essay comparison.
 
-The 01:38 commit removed all 88 dashes left in the file (about 50 of them in prose, the rest in code and tables). From the diff, roughly 20 became colons, about a dozen became parentheses, 9 became commas and 5 became semicolons. The colon count went up by 19 in that commit (by 24 counting from the 00:05 version), and the semicolons did not move.
+The 01:38 commit removed all 88 dashes left in the file (about 50 of them in prose, the rest in code and tables). Of those 88, roughly 20 became colons, about a dozen became parentheses, 9 became commas and 5 became semicolons. The colon count went up by 19 in that commit (by 24 counting from the 00:05 version), and the semicolons did not move.
 
 The commit titles show a similar change. At 01:34 the title still read `classifier gate — …`. By 01:59 it read `classifier gate: …`.
 
@@ -94,7 +94,7 @@ I scanned every design document in the repo, comparing first versions with curre
 
 - **Em-dashes fell almost everywhere.** Documents from March to September sit between 1 and 6. Every document from November 9th on has under 1 per 1,000 characters.
 - **Semicolons and colons did not rise consistently.** `acp-agent-backend.md` has semicolons at 0.02. `monitor-pivot.md` has none. Colons in new documents (1.6 to 4.3) overlap the range of old ones.
-- **One outlier.** `prior-art.md` has semicolons at 5.65, higher than the first version of any older document I measured (the highest was about 2.4).
+- **One outlier.** `prior-art.md` has semicolons at 5.65, higher than any of the March to September documents (the highest first version was about 2.4) and higher than the 3.90 of the 11/5 design document in Chapter 2.
 
 So the "colon takes over" pattern shows up in one document, with a clear timeline. It does not show up as a repo-wide pattern. I report that non-replication as the result.
 
